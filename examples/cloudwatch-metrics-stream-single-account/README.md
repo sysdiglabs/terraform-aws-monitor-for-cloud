@@ -152,6 +152,8 @@ module "cloudwatch_metrics_stream_single_account_eu_central_1" {
 
    sysdig_monitor_api_token = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
    sysdig_monitor_url = "https://<sysdig-endpoint>"
+   # The Monitor cloud account is already created by eu-west-1 region
+   create_monitor_cloud_account = false
 
    providers = {
       aws = aws.eu-central-1
@@ -209,6 +211,8 @@ module "cloudwatch_metrics_stream_single_account_eu_central_1" {
 
    sysdig_monitor_api_token = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
    sysdig_monitor_url = "https://<sysdig-endpoint>"
+   # The Monitor cloud account is already created by eu-west-1 region
+   create_monitor_cloud_account = false
 
    providers = {
       aws = aws.eu-central-1

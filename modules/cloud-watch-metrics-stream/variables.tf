@@ -43,6 +43,12 @@ variable "create_new_role" {
     default     = false
 }
 
+variable "create_monitor_cloud_account" {
+    description = "Whether to create the Monitor cloud account"
+    type        = bool
+    default     = true
+}
+
 variable "sysdig_external_id" {
     description = "Your Sysdig External ID which will be used when assuming roles in the account"
     type        = string

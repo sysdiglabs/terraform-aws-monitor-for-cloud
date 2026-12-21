@@ -35,3 +35,9 @@ terraform.rc
 
 # macOS
 .DS_Store
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws

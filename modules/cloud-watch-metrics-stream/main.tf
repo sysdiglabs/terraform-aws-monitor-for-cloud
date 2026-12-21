@@ -1,3 +1,7 @@
+locals {
+    use_secret_key = var.secret_key != "" && var.access_key_id != ""
+}
+
 resource "aws_cloudwatch_log_group" "sysdig_stream_logs" {
     name = "sysdig-cloudwatch-metric-stream-${data.aws_region.current.name}-${data.aws_caller_identity.me.account_id}"
     retention_in_days = 14
@@ -87,7 +91,7 @@ resource "time_sleep" "wait_60_seconds" {
 }
 
 resource "sysdig_monitor_cloud_account" "assume_role_cloud_account" {
-    count = var.secret_key == "" || var.access_key_id == ""  ? 1 : 0
+    count = var.create_monitor_cloud_account && !local.use_secret_key ? 1 : 0
     cloud_provider = "AWS"
     integration_type = "Metrics Streams"
     account_id = "${data.aws_caller_identity.me.account_id}"
@@ -97,7 +101,7 @@ resource "sysdig_monitor_cloud_account" "assume_role_cloud_account" {
 }
 
 resource "sysdig_monitor_cloud_account" "secret_key_cloud_account" {
-    count = var.secret_key == "" || var.access_key_id == "" ? 0 : 1
+    count = var.create_monitor_cloud_account && local.use_secret_key ? 1 : 0
     cloud_provider = "AWS"
     integration_type = "Metrics Streams"
     secret_key = var.secret_key
